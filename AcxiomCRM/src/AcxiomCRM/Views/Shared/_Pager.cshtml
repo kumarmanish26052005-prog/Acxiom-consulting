@@ -1,0 +1,4 @@
+@model ValueTuple<int,int,int,int>
+@using Microsoft.AspNetCore.WebUtilities
+@{var (page,pages,total,size)=Model;var query=Context.Request.Query.ToDictionary(x=>x.Key,x=>x.Value.ToString());string PageUrl(int n){var values=new Dictionary<string,string?>(query.Select(x=>new KeyValuePair<string,string?>(x.Key,x.Value)));values["page"]=n.ToString();return QueryHelpers.AddQueryString(Context.Request.Path,values);}}
+<div class="pagination-bar"><span>Showing @(total==0?0:(page-1)*size+1)–@Math.Min(page*size,total) of @total</span><nav aria-label="Pagination"><ul class="pagination mb-0"><li class="page-item @(page<=1?"disabled":"")"><a class="page-link" href="@PageUrl(Math.Max(1,page-1))" aria-label="Previous page">←</a></li><li class="page-item"><span class="page-link current">@(page) / @pages</span></li><li class="page-item @(page>=pages?"disabled":"")"><a class="page-link" href="@PageUrl(Math.Min(pages,page+1))" aria-label="Next page">→</a></li></ul></nav></div>

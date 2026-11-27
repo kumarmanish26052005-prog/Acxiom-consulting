@@ -1,0 +1,3 @@
+@model ErrorViewModel
+@{ Layout="_AuthLayout"; ViewData["Title"]="Something went wrong"; }
+<div class="auth-form"><span class="eyebrow">LET'S GET YOU BACK ON TRACK</span><h2>We couldn't complete that request.</h2><p>Please try again. If the problem continues, share the reference below with your administrator.</p><p class="field-help">Reference: @Model.RequestId</p><a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary mt-3">Return to overview</a></div>

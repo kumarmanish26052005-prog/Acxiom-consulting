@@ -1,0 +1,391 @@
+{
+  "date": "2026-11-27",
+  "framework": "net10.0",
+  "configuration": "Release",
+  "sdk": "10.0.404",
+  "counters": {
+    "total": "73",
+    "executed": "73",
+    "passed": "73",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "tests": [
+    {
+      "test": "Activity_crud_and_archive_work",
+      "outcome": "Passed",
+      "duration": "00:00:00.0643633"
+    },
+    {
+      "test": "Admin_cannot_demote_or_deactivate_self",
+      "outcome": "Passed",
+      "duration": "00:00:00.0575884"
+    },
+    {
+      "test": "Admin_user_role_deactivation_and_session_revocation_work",
+      "outcome": "Passed",
+      "duration": "00:00:00.1925624"
+    },
+    {
+      "test": "Administrator_can_reset_password_without_leaking_tokens",
+      "outcome": "Passed",
+      "duration": "00:00:00.2526270"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"activity\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0475004"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"audit\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0466424"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"conversion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0452199"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"customers\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0645840"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"followups\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0494122"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"leads\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0497718"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"opportunities\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0549421"
+    },
+    {
+      "test": "All_report_types_return_authorized_data(report: \"pipeline\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0499271"
+    },
+    {
+      "test": "Anonymous_api_is_rejected(route: \"/api/activities\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006248"
+    },
+    {
+      "test": "Anonymous_api_is_rejected(route: \"/api/customers\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003807"
+    },
+    {
+      "test": "Anonymous_api_is_rejected(route: \"/api/followups\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011259"
+    },
+    {
+      "test": "Anonymous_api_is_rejected(route: \"/api/leads\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004233"
+    },
+    {
+      "test": "Anonymous_api_is_rejected(route: \"/api/opportunities\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007104"
+    },
+    {
+      "test": "Anonymous_api_is_rejected(route: \"/api/reports/pipeline\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005926"
+    },
+    {
+      "test": "Anonymous_mvc_redirects_to_login(route: \"/Customers\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004717"
+    },
+    {
+      "test": "Anonymous_mvc_redirects_to_login(route: \"/Dashboard\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011592"
+    },
+    {
+      "test": "Anonymous_mvc_redirects_to_login(route: \"/Users\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004435"
+    },
+    {
+      "test": "Audit_is_append_only_and_contains_no_secrets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0113712"
+    },
+    {
+      "test": "Authentication_is_rate_limited",
+      "outcome": "Passed",
+      "duration": "00:00:00.0203648"
+    },
+    {
+      "test": "Crafted_customer_inputs_fail_server_validation(field: \"email\", value: \"not-an-email\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0460231"
+    },
+    {
+      "test": "Crafted_customer_inputs_fail_server_validation(field: \"name\", value: \"\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0443413"
+    },
+    {
+      "test": "Crafted_customer_inputs_fail_server_validation(field: \"phone\", value: \"123\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0478160"
+    },
+    {
+      "test": "Crafted_customer_inputs_fail_server_validation(field: \"status\", value: \"InjectedStatus\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0443208"
+    },
+    {
+      "test": "Csrf_is_required_for_login_and_authenticated_mutations",
+      "outcome": "Passed",
+      "duration": "00:00:00.0486728"
+    },
+    {
+      "test": "Customer_uniqueness_and_concurrency_are_enforced",
+      "outcome": "Passed",
+      "duration": "00:00:02.3969704"
+    },
+    {
+      "test": "Dashboard_has_all_cards_and_three_chartjs_charts",
+      "outcome": "Passed",
+      "duration": "00:00:00.0695479"
+    },
+    {
+      "test": "Duplicate_conversion_rolls_back_without_changing_lead",
+      "outcome": "Passed",
+      "duration": "00:00:00.0921659"
+    },
+    {
+      "test": "Every_resource_supports_combined_search_and_date_filters(resource: \"activities\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0509648"
+    },
+    {
+      "test": "Every_resource_supports_combined_search_and_date_filters(resource: \"followups\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0561716"
+    },
+    {
+      "test": "Every_resource_supports_combined_search_and_date_filters(resource: \"leads\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0545726"
+    },
+    {
+      "test": "Every_resource_supports_combined_search_and_date_filters(resource: \"opportunities\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0571991"
+    },
+    {
+      "test": "Followup_date_and_relationship_rules_and_completion_activity_work",
+      "outcome": "Passed",
+      "duration": "00:00:00.1139674"
+    },
+    {
+      "test": "Identity_hashes_passwords_and_does_not_expose_them",
+      "outcome": "Passed",
+      "duration": "00:00:00.0834051"
+    },
+    {
+      "test": "Invalid_query_dates_return_friendly_bad_request",
+      "outcome": "Passed",
+      "duration": "00:00:00.0468478"
+    },
+    {
+      "test": "Lead_conversion_is_atomic_and_repeat_conversion_is_blocked",
+      "outcome": "Passed",
+      "duration": "00:00:00.0795421"
+    },
+    {
+      "test": "Lead_numeric_range_and_customer_max_length_are_enforced",
+      "outcome": "Passed",
+      "duration": "00:00:00.0447119"
+    },
+    {
+      "test": "Logout_terminates_session",
+      "outcome": "Passed",
+      "duration": "00:00:00.0500112"
+    },
+    {
+      "test": "Manager_scope_is_same_team_only",
+      "outcome": "Passed",
+      "duration": "00:00:00.1176106"
+    },
+    {
+      "test": "Mvc_customer_post_uses_prefix_binding_and_rejects_bad_data",
+      "outcome": "Passed",
+      "duration": "00:00:00.0842191"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Activities\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0574336"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Activities/Create\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0650611"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Audit\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0680177"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Customers\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0570471"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Customers/Create\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0949633"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Dashboard\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0829688"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/FollowUps\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0551521"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/FollowUps/Create\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1084826"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Home/Api\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0531514"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Leads\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0552309"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Leads/Create\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0657648"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Opportunities\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0846939"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Opportunities/Create\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0726888"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Reports\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0605821"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Users\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0643082"
+    },
+    {
+      "test": "Mvc_pages_render_successfully(route: \"/Users/Roles\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0498055"
+    },
+    {
+      "test": "Opportunity_business_rules_reject_tampering(field: \"amount\", value: \"-1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0473588"
+    },
+    {
+      "test": "Opportunity_business_rules_reject_tampering(field: \"amount\", value: \"0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0519806"
+    },
+    {
+      "test": "Opportunity_business_rules_reject_tampering(field: \"expectedCloseDate\", value: \"2001-01-01\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0562115"
+    },
+    {
+      "test": "Opportunity_business_rules_reject_tampering(field: \"probability\", value: \"-1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0522295"
+    },
+    {
+      "test": "Opportunity_business_rules_reject_tampering(field: \"probability\", value: \"101\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0577255"
+    },
+    {
+      "test": "Opportunity_foreign_keys_and_stage_transitions_are_enforced",
+      "outcome": "Passed",
+      "duration": "00:00:00.0627883"
+    },
+    {
+      "test": "Public_registration_cannot_escalate_role_and_password_policy_is_enforced",
+      "outcome": "Passed",
+      "duration": "00:00:00.0626169"
+    },
+    {
+      "test": "Repeated_failures_lock_account_and_admin_can_unlock",
+      "outcome": "Passed",
+      "duration": "00:00:00.2828920"
+    },
+    {
+      "test": "Report_export_neutralizes_spreadsheet_formulas",
+      "outcome": "Passed",
+      "duration": "00:00:00.0525031"
+    },
+    {
+      "test": "Required_client_assets_are_available(path: \"/js/site.js\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032236"
+    },
+    {
+      "test": "Required_client_assets_are_available(path: \"/lib/chartjs/chart.umd.min.js\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0066966"
+    },
+    {
+      "test": "Required_client_assets_are_available(path: \"/lib/jquery-validation-unobtrusive/dist/jquery.val\"\u00b7\u00b7\u00b7)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006202"
+    },
+    {
+      "test": "Sales_cannot_read_modify_assign_or_report_foreign_records",
+      "outcome": "Passed",
+      "duration": "00:00:00.0985832"
+    },
+    {
+      "test": "Search_filter_sort_and_pagination_are_applied",
+      "outcome": "Passed",
+      "duration": "00:00:00.0613030"
+    }
+  ]
+}

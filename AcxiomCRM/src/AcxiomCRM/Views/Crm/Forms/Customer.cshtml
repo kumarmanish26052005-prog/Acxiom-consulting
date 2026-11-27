@@ -1,0 +1,11 @@
+@model CustomerInput
+<h2 class="form-section-title">Relationship details</h2><div class="row g-4">
+<div class="col-md-6"><label asp-for="Name" class="form-label"></label><span class="required-star"> *</span><input asp-for="Name" class="form-control" type="text"/><span asp-validation-for="Name"></span></div>
+<div class="col-md-6"><label asp-for="CompanyName" class="form-label"></label><input asp-for="CompanyName" class="form-control" type="text"/><span asp-validation-for="CompanyName"></span></div>
+<div class="col-md-6"><label asp-for="Email" class="form-label"></label><span class="required-star"> *</span><input asp-for="Email" class="form-control" type="email"/><span asp-validation-for="Email"></span></div>
+<div class="col-md-6"><label asp-for="Phone" class="form-label"></label><span class="required-star"> *</span><input asp-for="Phone" class="form-control" type="tel" placeholder="+919876543210"/><span asp-validation-for="Phone"></span></div>
+<div class="col-md-6"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" type="text"/><span asp-validation-for="Address"></span></div>
+<div class="col-md-6"><label asp-for="City" class="form-label"></label><input asp-for="City" class="form-control" type="text"/><span asp-validation-for="City"></span></div>
+<div class="col-md-6"><label asp-for="State" class="form-label"></label><input asp-for="State" class="form-control" type="text"/><span asp-validation-for="State"></span></div>
+<div class="col-md-6"><label asp-for="Status" class="form-label"></label><span class="required-star"> *</span><select asp-for="Status" class="form-select"><option value="Active">Active</option><option value="Inactive">Inactive</option></select><span asp-validation-for="Status"></span></div>
+<div class="col-md-6"><label asp-for="OwnerId" class="form-label"></label><span class="required-star"> *</span><select asp-for="OwnerId" asp-items="@(ViewData["Owners"] as IEnumerable<SelectListItem>)" class="form-select"><option value="">Select sales executive</option></select><span asp-validation-for="OwnerId"></span></div><div class="col-12"><label asp-for="Notes" class="form-label"></label><textarea asp-for="Notes" class="form-control" rows="5" placeholder="Add context for your next conversation…"></textarea><span asp-validation-for="Notes"></span></div></div>

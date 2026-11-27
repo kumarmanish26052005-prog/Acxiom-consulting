@@ -1,0 +1,23 @@
+services:
+  crm:
+    build: .
+    ports:
+      - "8443:8443"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: https://+:8443
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /https/tls.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${TLS_CERT_PASSWORD:?Set TLS_CERT_PASSWORD}
+      AllowedHosts: ${CRM_ALLOWED_HOSTS:?Set CRM_ALLOWED_HOSTS to your hostname}
+      ConnectionStrings__DefaultConnection: Data Source=/app/App_Data/acxiomcrm.db;Foreign Keys=True
+      Database__AutoMigrate: ${AUTO_MIGRATE:-false}
+      Seed__AdminEmail: ${CRM_ADMIN_EMAIL:-}
+      Seed__AdminPassword: ${CRM_ADMIN_PASSWORD:-}
+      Seed__Demo: "false"
+      Crm__AllowRegistration: "false"
+    volumes:
+      - crm-data:/app/App_Data
+      - ${TLS_CERT_DIRECTORY:?Set TLS_CERT_DIRECTORY}:/https:ro
+    restart: unless-stopped
+volumes:
+  crm-data:

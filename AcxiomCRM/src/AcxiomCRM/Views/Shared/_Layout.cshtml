@@ -1,0 +1,30 @@
+@inject AccessScope Scope
+@inject BusinessClock Clock
+@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> Users
+@{var controller=ViewContext.RouteData.Values["controller"]?.ToString();var current=await Users.GetUserAsync(User);}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] · AcxiomCRM</title><link rel="icon" type="image/svg+xml" href="~/brand.svg"/><link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" asp-controller="Dashboard" asp-action="Index"><span class="brand-symbol">a<span>•</span></span><span>acxiom<span class="brand-light">crm</span></span></a>
+<div class="workspace-label"><span class="workspace-mark">A</span><div>Acxiom workspace<small>@(Scope.IsAdmin?"Administrator":Scope.IsManager?"Team manager":"Sales executive")</small></div><span class="workspace-chevron">⌄</span></div>
+<div class="nav-caption">WORKSPACE</div>
+<nav aria-label="Main navigation">
+@foreach(var item in new[]{("Dashboard","Overview","◫"),("Customers","Customers","◎"),("Leads","Leads","↗"),("Opportunities","Opportunities","◇"),("FollowUps","Follow-ups","◷"),("Activities","Activities","☷"),("Reports","Reports","▥")}){
+<a class="nav-item @(controller==item.Item1?"active":"")" asp-controller="@item.Item1" asp-action="Index"><span aria-hidden="true">@item.Item3</span>@item.Item2@if(controller==item.Item1){<span class="active-dot"></span>}</a>}
+@if(Scope.IsAdmin){<div class="nav-caption mt-4">ADMINISTRATION</div><a class="nav-item @(controller=="Users"?"active":"")" asp-controller="Users" asp-action="Index"><span aria-hidden="true">♧</span>Users & roles</a><a class="nav-item @(controller=="Audit"?"active":"")" asp-controller="Audit" asp-action="Index"><span aria-hidden="true">▤</span>Audit log</a>}
+</nav>
+<div class="sidebar-bottom"><a class="nav-item" asp-controller="Home" asp-action="Api"><span aria-hidden="true">⌘</span>API guide</a><div class="scope-note"><span class="status-dot"></span> Your workspace is up to date<small>Built for meaningful relationships.</small></div></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><div class="d-flex align-items-center gap-3"><button class="mobile-toggle btn btn-light" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button><span class="breadcrumb-label">Workspace <span>/</span> @(ViewData["Title"]??"Overview")</span></div>
+<div class="topbar-tools"><form asp-controller="Customers" asp-action="Index" method="get" class="global-search"><label class="visually-hidden" for="global-q">Search customers</label><span aria-hidden="true">⌕</span><input id="global-q" name="q" placeholder="Search customers…" maxlength="120"/><kbd>↵</kbd></form><a class="notification-button" asp-controller="FollowUps" asp-action="Index" asp-route-status="Planned" aria-label="View pending follow-ups">♧<i></i></a><div class="dropdown"><button class="profile-button" data-bs-toggle="dropdown" aria-expanded="false"><span class="avatar">@(current?.FullName.FirstOrDefault()??'A')</span><span class="profile-name">@(current?.FullName??User.Identity?.Name)<small>@(Scope.IsAdmin?"Admin":Scope.IsManager?"Manager":"Sales Executive")</small></span><span>⌄</span></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">Change password</a></li><li><hr class="dropdown-divider"/></li><li><form asp-controller="Account" asp-action="Logout" method="post"><button class="dropdown-item" type="submit">Sign out</button></form></li></ul></div></div></header>
+<main id="main-content" class="page-content">
+@if(TempData["Success"] is string success){<div class="alert alert-success alert-dismissible" role="status">@success<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss"></button></div>}
+@RenderBody()
+</main><footer class="app-footer"><span>© @DateTime.Now.Year AcxiomCRM</span><span>@Clock.Currency · @Clock.Today.ToString("dd MMM yyyy")<span class="footer-separator">/</span>Every relationship matters.</span></footer>
+</div></div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script><script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script><script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script><script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script><script src="~/lib/chartjs/chart.umd.min.js"></script><script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts",required:false)
+</body></html>

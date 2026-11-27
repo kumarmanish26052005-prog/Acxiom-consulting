@@ -1,0 +1,19 @@
+name: Build and test
+on: [push, pull_request]
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore AcxiomCRM.sln
+      - run: dotnet test AcxiomCRM.sln -c Release --no-restore --logger 'trx;LogFileName=acceptance.trx' --results-directory TestResults
+        env:
+          DOTNET_USE_POLLING_FILE_WATCHER: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: TestResults
